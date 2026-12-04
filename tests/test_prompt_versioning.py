@@ -1,7 +1,7 @@
 """
 Test suite — prompt_versioning
 
-Run: pytest prompt_versioning/ -v
+Run from the repository root: pytest -v
 
 TODO — implement tests for all must-have features:
   Each test file maps to one example:

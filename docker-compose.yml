@@ -4,7 +4,9 @@
 services:
   app:
     build: .
-    volumes: [".:/app"]
-    env_file: ["../.env"]
+    volumes: [".:/app/prompt_versioning"]
+    env_file:
+      - path: .env          # optional: API keys for --live runs
+        required: false
     environment:
       - APP_ENV=development

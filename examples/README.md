@@ -33,5 +33,5 @@ Set your `OPENAI_API_KEY` in a `.env` file (see `.env.example` at the repo root)
 ## Running Tests
 
 ```bash
-pytest prompt_versioning/ -v
+pytest -v          # from the repository root
 ```

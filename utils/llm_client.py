@@ -11,9 +11,9 @@ from __future__ import annotations
 import asyncio
 from typing import Any
 
+import openai
 from openai import AsyncOpenAI
 from openai.types.chat import ChatCompletion
-import openai
 
 from .config import get_settings
 from .logging_utils import get_logger

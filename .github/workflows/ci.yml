@@ -1,12 +1,9 @@
-# CI workflow for prompt_versioning — copy to .github/workflows/prompt_versioning-ci.yml to activate
-# Run: triggered on push/PR touching prompt_versioning/**
-name: CI — prompt_versioning
+name: CI
 
 on:
   push:
-    paths: ["prompt_versioning/**"]
+    branches: [main]
   pull_request:
-    paths: ["prompt_versioning/**"]
 
 jobs:
   test:
@@ -18,7 +15,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[all]"
-      - run: pytest prompt_versioning/ -v --tb=short
+      # The repository root is the prompt_versioning package; importlib mode imports tests
+      # through the installed package whatever the checkout folder is called.
+      - run: pytest -v --tb=short --import-mode=importlib
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -32,5 +31,5 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install ruff black
-      - run: ruff check prompt_versioning/
-      - run: black --check prompt_versioning/
+      - run: ruff check .
+      - run: black --check .

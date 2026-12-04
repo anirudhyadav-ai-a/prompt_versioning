@@ -8,12 +8,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from prompt_versioning.examples.prompt_registry.registry import PromptRegistry
 from prompt_versioning.utils.llm_client import LLMClient, MultiModelClient
 from prompt_versioning.utils.logging_utils import get_logger
 from prompt_versioning.utils.math_utils import cosine_similarity
 from prompt_versioning.utils.types import DriftReport
-
-from prompt_versioning.examples.prompt_registry.registry import PromptRegistry
 
 logger = get_logger(__name__)
 
