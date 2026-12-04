@@ -43,8 +43,8 @@ async def run(
 
     Returns True if drift rate is within threshold, False otherwise.
     """
-    with open(test_cases_path) as f:
-        raw = json.load(f)
+    # Read in a worker thread so file I/O doesn't block the event loop.
+    raw = json.loads(await asyncio.to_thread(Path(test_cases_path).read_text))
     cases = [
         DriftTestCase(input_text=tc["input"], expected_output=tc["expected"])
         for tc in raw
@@ -52,8 +52,9 @@ async def run(
 
     registry = PromptRegistry()
     if prompts_config_path.exists():
-        with open(prompts_config_path) as f:
-            prompts_config = json.load(f)
+        prompts_config = json.loads(
+            await asyncio.to_thread(Path(prompts_config_path).read_text)
+        )
         for name, entry in prompts_config.items():
             registry.register(name, entry["content"], entry.get("description", ""))
     else:

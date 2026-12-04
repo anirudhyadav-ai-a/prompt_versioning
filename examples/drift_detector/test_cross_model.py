@@ -33,11 +33,11 @@ def _mock_multi_client(
     multi.labels.return_value = list(model_outputs.keys())
 
     clients: dict[str, AsyncMock] = {}
-    for label in model_outputs:
+    for label, output in model_outputs.items():
         client = AsyncMock()
         response = MagicMock()
         response.choices = [MagicMock()]
-        response.choices[0].message.content = model_outputs[label]
+        response.choices[0].message.content = output
         client.chat = AsyncMock(return_value=response)
         client.embed = AsyncMock(side_effect=embed_vectors[label])
         clients[label] = client
@@ -72,7 +72,7 @@ class TestCrossModelDriftDetector:
         )
 
         assert set(results.keys()) == {"claude", "gpt-4o", "gemini"}
-        for label, reports in results.items():
+        for reports in results.values():
             assert len(reports) == 1
             assert reports[0].drifted is False
 
